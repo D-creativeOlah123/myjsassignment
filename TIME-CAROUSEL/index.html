@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Segoe UI", Tahoma, Verdana, sans-serif;
+      }
+      body {
+        height: 100vh;
+        width: 100%;
+        position: relative;
+      }
+      #img {
+        height: 100%;
+        width: 100%;
+      }
+      #preview {
+        height: 50px;
+        width: 50px;
+        border-radius: 50%;
+        border: 2px solid rgb(0, 106, 255);
+      }
+      div {
+        position: absolute;
+        bottom: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <img id="img" src="" alt="" />
+    <div>
+      <img src="" alt="" id="preview" />
+      <button>
+        <input type="file" onchange="show(this)" />
+      </button>
+    </div>
+  </body>
+</html>
+
+<script>
+  let img = document.getElementById("img");
+  let preview = document.getElementById("preview");
+  let array = [];
+  let counter = 0;
+  let profile;
+
+  function show(params) {
+    let display = params.files[0];
+    let reader = new FileReader();
+    if (!display) {
+      alert("Please attach a file");
+      return;
+    }
+    reader.readAsDataURL(display);
+    reader.addEventListener("load", (value) => {
+      profile = value.target.result;
+      preview.src = profile;
+
+      array.push(profile);
+
+      img.src = array[counter];
+      setInterval(() => {
+        console.log(counter);
+
+        img.src = array[counter];
+
+        if (counter === array.length - 1) {
+          counter = 0;
+        } else {
+          counter++;
+        }
+      }, 5000);
+    });
+  }
+</script>
